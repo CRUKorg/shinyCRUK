@@ -91,7 +91,7 @@
     var svgWidth = svg ? parseFloat(svg.getAttribute("width")) : NaN;
     if (svgWidth > 0) return svgWidth;
 
-    var layoutWidth = plot._fullLayout && plot._fullLayout.width;
+    var layoutWidth = plot._fullLayout?.width;
     if (layoutWidth > 0) return layoutWidth;
 
     return 0;
