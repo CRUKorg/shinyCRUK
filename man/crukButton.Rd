@@ -4,7 +4,15 @@
 \alias{crukButton}
 \title{Create a CRUK-branded action button}
 \usage{
-crukButton(inputId, text, type = "primary", icon = NULL, ...)
+crukButton(
+  inputId,
+  text,
+  type = "primary",
+  icon = NULL,
+  align = NULL,
+  width = "250px",
+  ...
+)
 }
 \arguments{
 \item{inputId}{The \code{input} slot that will be used to access the value.}
@@ -19,6 +27,18 @@ magenta border).}
 to display. Must be one of: \code{"upload_file"}, \code{"download"},
 \code{"check_circle"}, \code{"open_in_new"}, \code{"content_copy"},
 \code{"mail"}, or \code{"share"}. Default is \code{NULL} (no icon).}
+
+\item{align}{Optional character string. Horizontal alignment of the button
+within its container: \code{"right"}, \code{"left"} or \code{"center"}.
+The default, \code{NULL}, adds no wrapper element and leaves placement to
+the surrounding layout.}
+
+\item{width}{Width of the button. A CSS length such as \code{"300px"} or
+\code{"100\%"}, or a number (treated as pixels). The default,
+\code{"250px"}, keeps the standard CRUK button sizing (as wide as the
+label, between 160px and 250px). Any other value sets an exact width.
+Note that this argument is handled by \code{crukButton()} itself and is
+not passed on to \code{shiny::actionButton()}.}
 
 \item{...}{Additional arguments passed to \code{shiny::actionButton()}.}
 }
@@ -37,7 +57,8 @@ if (interactive()) {
 
   ui <- fluidPage(
     crukButton("btn1", "Primary Button", type = "primary"),
-    crukButton("btn2", "Share", icon = "share")
+    crukButton("btn2", "Share", icon = "share"),
+    crukButton("btn3", "Wide, centred", width = "400px", align = "center")
   )
 
   server <- function(input, output, session) {

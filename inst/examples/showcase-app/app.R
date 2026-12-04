@@ -1,6 +1,6 @@
 library(shiny)
-#library(shinyCRUK)
-devtools::load_all() # Comment out above line and comment this in to test package edits made locally
+library(shinyCRUK)
+#devtools::load_all() # Comment out above line and comment this in to test package edits made locally
 library(bslib)
 library(shinyWidgets)
 library(dplyr)
@@ -352,7 +352,8 @@ ui <- bslib::page_navbar(
             tags$li(tags$strong("crukDownloadButton()"), " - Styled download buttons"),
             tags$li(tags$strong("crukRadioButton()"), " - Styled radio button groups"),
             tags$li(tags$strong("crukPickerInput()"), " - Enhanced dropdown with search"),
-            tags$li(tags$strong("crukSelectInput()"), " - Basic styled dropdown")
+            tags$li(tags$strong("crukSelectInput()"), " - Basic styled dropdown"),
+            tags$li(tags$strong("crukCheckbox()"), " - Basic styled checkbox")
           ),
 
           p("Examples:"),

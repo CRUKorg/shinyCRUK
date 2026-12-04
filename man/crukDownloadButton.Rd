@@ -10,6 +10,7 @@ crukDownloadButton(
   type = "secondary",
   icon = "download",
   align = "right",
+  width = "250px",
   ...
 )
 }
@@ -28,7 +29,13 @@ to display. Must be one of: \code{"upload_file"}, \code{"download"},
 \code{"mail"}, or \code{"share"}. Default is \code{"download"}.}
 
 \item{align}{Character string. Horizontal alignment of the button within its
-container. Either \code{"right"} (default) or \code{"left"}.}
+container. One of \code{"right"} (default), \code{"left"} or
+\code{"center"}.}
+
+\item{width}{Width of the button. A CSS length such as \code{"300px"} or
+\code{"100\%"}, or a number (treated as pixels). The default,
+\code{"250px"}, keeps the standard CRUK button sizing (as wide as the
+label, between 160px and 250px). Any other value sets an exact width.}
 
 \item{...}{Additional arguments passed to \code{shiny::downloadButton()}.}
 }
@@ -50,7 +57,9 @@ if (interactive()) {
       "downloadDemoData",
       "Download data",
       type = "secondary",
-      icon = "download"
+      icon = "download",
+      width = "400px",
+      align = "center"
     )
   )
 
