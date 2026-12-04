@@ -43,6 +43,10 @@
 #'   button on the page, not of the downloaded PNG.
 #' @param scale Resolution multiplier for the PNG. `2` gives a sharper image.
 #' @param class Optional extra CSS classes for the button.
+#' @param logo `TRUE` or `FALSE` (default). If `TRUE`, the CRUK stacked logo
+#'   (the same one used by [crukLogo()]) is added to the bottom right of the
+#'   downloaded PNG at a height of 40px. The logo is added to the image only: it
+#'   does not appear on the page or in the plotly chart.
 #' @param ... Further attributes passed to the button tag.
 #'
 #' @return A button tag with CRUK branding and its CSS/JavaScript dependencies
@@ -81,6 +85,7 @@ crukDownloadChartButton <- function(plotId,
                                     width = "250px",
                                     scale = 2,
                                     class = NULL,
+                                    logo = FALSE,
                                     ...) {
   is_string <- function(x) is.character(x) && length(x) == 1 && !is.na(x) && nzchar(x)
 
@@ -125,6 +130,10 @@ crukDownloadChartButton <- function(plotId,
     stop("`scale` must be a single positive number.", call. = FALSE)
   }
 
+  if (!is.logical(logo) || length(logo) != 1 || is.na(logo)) {
+    stop("`logo` must be TRUE or FALSE.", call. = FALSE)
+  }
+
   # NULL when no override is needed (default width). Helper lives in buttons.R.
   width_style <- cruk_button_width_style(width)
 
@@ -147,6 +156,17 @@ crukDownloadChartButton <- function(plotId,
     script = c("javascript/html2canvas.min.js", "javascript/crukDownloadChart.js"),
     all_files = TRUE
   )
+  # Same resource path and file as crukLogo() (see logos.R). NULL leaves out the
+  # data-logo attribute, so the JavaScript adds no logo.
+  logo_path <- NULL
+  if (logo) {
+    shiny::addResourcePath(
+      prefix = "shinyCRUK",
+      directoryPath = system.file("www", package = "shinyCRUK")
+    )
+    logo_path <- "shinyCRUK/images/cruk-logo.svg"
+  }
+
   googleSymbols <- htmltools::tags$link(
     href = "https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
     rel = "stylesheet"
@@ -181,6 +201,7 @@ crukDownloadChartButton <- function(plotId,
     `data-subheading` = subheading,
     `data-subheading-id` = subheadingId,
     `data-scale` = scale,
+    `data-logo` = logo_path,
     content,
     ...
   )

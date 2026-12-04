@@ -18,6 +18,7 @@ crukDownloadChartButton(
   width = "250px",
   scale = 2,
   class = NULL,
+  logo = FALSE,
   ...
 )
 }
@@ -62,6 +63,11 @@ button on the page, not of the downloaded PNG.}
 \item{scale}{Resolution multiplier for the PNG. \code{2} gives a sharper image.}
 
 \item{class}{Optional extra CSS classes for the button.}
+
+\item{logo}{\code{TRUE} or \code{FALSE} (default). If \code{TRUE}, the CRUK stacked logo
+(the same one used by \code{\link[=crukLogo]{crukLogo()}}) is added to the bottom right of the
+downloaded PNG at a height of 40px. The logo is added to the image only: it
+does not appear on the page or in the plotly chart.}
 
 \item{...}{Further attributes passed to the button tag.}
 }

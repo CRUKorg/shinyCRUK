@@ -4,6 +4,10 @@
 (function () {
   "use strict";
 
+  // Height of the optional logo in the PNG, in CSS px (before `scale` is applied).
+  // CRUK brand guidelines set an absolute minimum of 37px.
+  var LOGO_HEIGHT_PX = 40;
+
   function safeFilename(name) {
     var cleaned = String(name || "chart").replace(/[^A-Za-z0-9._-]+/g, "-");
     // Trim leading/trailing dashes with a loop rather than a regex: /-+$/ backtracks badly
@@ -50,6 +54,49 @@
     });
   }
 
+  // Resolves to a loaded <img> of the logo, or null if it could not be loaded, in
+  // which case the download carries on without a logo.
+  async function loadLogo(url) {
+    var img = new Image();
+    img.alt = "Cancer Research UK logo";
+    img.style.cssText = "display:block;height:" + LOGO_HEIGHT_PX + "px;";
+    img.src = url;
+    try {
+      await img.decode();
+    } catch (err) {
+      console.warn("crukDownloadChartButton: could not load the logo from '" + url + "'", err);
+      return null;
+    }
+    // Give the image an explicit width too, so the layout does not depend on the
+    // browser resolving "auto" for an SVG inside html2canvas's cloned document.
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+      img.style.width = (LOGO_HEIGHT_PX * img.naturalWidth / img.naturalHeight) + "px";
+    } else {
+      console.warn("crukDownloadChartButton: the logo has no intrinsic size; " +
+        "check that the SVG has width/height or a viewBox");
+    }
+    return img;
+  }
+
+  // Width to lay the snapshot out at. getBoundingClientRect() is 0 for anything
+  // inside a display:none ancestor, which is the case when the chart sits in a
+  // tab pane that is not currently showing (e.g. the "Table" tab of
+  // crukChartTable()). Plotly keeps the size it last rendered at on its SVG, so
+  // fall back to that.
+  function plotWidth(plot) {
+    var rectWidth = plot.getBoundingClientRect().width;
+    if (rectWidth > 0) return rectWidth;
+
+    var svg = plot.querySelector(".main-svg");
+    var svgWidth = svg ? parseFloat(svg.getAttribute("width")) : NaN;
+    if (svgWidth > 0) return svgWidth;
+
+    var layoutWidth = plot._fullLayout && plot._fullLayout.width;
+    if (layoutWidth > 0) return layoutWidth;
+
+    return 0;
+  }
+
   async function capture(btn) {
     var plotId = btn.getAttribute("data-plot-id");
     var plot = document.getElementById(plotId);
@@ -63,7 +110,11 @@
     }
 
     var scale = parseFloat(btn.getAttribute("data-scale")) || 2;
-    var width = plot.getBoundingClientRect().width;
+    var width = plotWidth(plot);
+    if (!(width > 0)) {
+      console.error("crukDownloadChartButton: could not work out the width of the chart with id '" + plotId + "'");
+      return;
+    }
 
     // Off-screen wrapper: heading + a static copy of the chart.
     // Placed behind the page (z-index) at the top left rather than far off-screen,
@@ -95,6 +146,20 @@
     copy.style.width = width + "px";
     copy.querySelectorAll(".modebar-container").forEach(function (m) { m.remove(); });
     wrap.appendChild(copy);
+
+    // Optional logo, bottom right. It is only ever added to this temporary wrapper,
+    // so it appears in the PNG but never on the page or in the plotly chart itself.
+    var logoUrl = btn.getAttribute("data-logo");
+    if (logoUrl) {
+      var logo = await loadLogo(logoUrl);
+      if (logo) {
+        var footer = document.createElement("div");
+        footer.style.cssText = "display:flex;justify-content:flex-end;margin-top:12px;";
+        footer.appendChild(logo);
+        wrap.appendChild(footer);
+      }
+    }
+
     document.body.appendChild(wrap);
 
     btn.disabled = true;
