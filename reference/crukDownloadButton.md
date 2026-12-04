@@ -14,6 +14,7 @@ crukDownloadButton(
   type = "secondary",
   icon = "download",
   align = "right",
+  width = "250px",
   ...
 )
 ```
@@ -44,7 +45,14 @@ crukDownloadButton(
 - align:
 
   Character string. Horizontal alignment of the button within its
-  container. Either `"right"` (default) or `"left"`.
+  container. One of `"right"` (default), `"left"` or `"center"`.
+
+- width:
+
+  Width of the button. A CSS length such as `"300px"` or `"100%"`, or a
+  number (treated as pixels). The default, `"250px"`, keeps the standard
+  CRUK button sizing (as wide as the label, between 160px and 250px).
+  Any other value sets an exact width.
 
 - ...:
 
@@ -67,7 +75,9 @@ if (interactive()) {
       "downloadDemoData",
       "Download data",
       type = "secondary",
-      icon = "download"
+      icon = "download",
+      width = "400px",
+      align = "center"
     )
   )
 

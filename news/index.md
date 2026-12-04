@@ -1,5 +1,45 @@
 # Changelog
 
+## shinyCRUK 0.9.1
+
+### Minor tweaks
+
+- [`crukButton()`](https://crukorg.github.io/shinyCRUK/reference/crukButton.md),
+  [`crukDownloadButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadButton.md)
+  and
+  [`crukDownloadChartButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadChartButton.md)
+  gain a `width` argument. It takes a CSS length (e.g. `"300px"`,
+  `"100%"`) or a number (treated as pixels). The default, `"250px"`,
+  keeps the existing sizing (as wide as the label, between 160px and
+  250px); any other value sets an exact width. The width applies to the
+  button on the page, not to the PNG produced by
+  [`crukDownloadChartButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadChartButton.md).
+
+- [`crukDownloadButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadButton.md)
+  and
+  [`crukDownloadChartButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadChartButton.md)
+  now accept `align = "center"` as well as `"left"` and `"right"`.
+
+- [`crukButton()`](https://crukorg.github.io/shinyCRUK/reference/crukButton.md)
+  gains an `align` argument (`"left"`, `"center"` or `"right"`). The
+  default, `NULL`, adds no wrapper element, so existing buttons render
+  as before.
+
+### Behaviour changes
+
+- `crukButton(width = )` was previously passed through to
+  [`shiny::actionButton()`](https://rdrr.io/pkg/shiny/man/actionButton.html).
+  It is now handled by
+  [`crukButton()`](https://crukorg.github.io/shinyCRUK/reference/crukButton.md)
+  itself, so values other than the default are no longer capped at 250px
+  by the stylesheet.
+
+- The error message for an invalid `align` in
+  [`crukDownloadButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadButton.md)
+  and
+  [`crukDownloadChartButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadChartButton.md)
+  is now “align must be right, left or center”.
+
 ## shinyCRUK 0.9.0
 
 ### New functions

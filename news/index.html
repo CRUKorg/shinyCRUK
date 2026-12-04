@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">shinyCRUK</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,20 @@
       <small>Source: <a href="https://github.com/CRUKorg/shinyCRUK/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9.1" id="shinycruk-091">shinyCRUK 0.9.1<a class="anchor" aria-label="anchor" href="#shinycruk-091"></a></h2>
+<div class="section level3">
+<h3 id="minor-tweaks-0-9-1">Minor tweaks<a class="anchor" aria-label="anchor" href="#minor-tweaks-0-9-1"></a></h3>
+<ul><li><p><code><a href="../reference/crukButton.html">crukButton()</a></code>, <code><a href="../reference/crukDownloadButton.html">crukDownloadButton()</a></code> and <code><a href="../reference/crukDownloadChartButton.html">crukDownloadChartButton()</a></code> gain a <code>width</code> argument. It takes a CSS length (e.g. <code>"300px"</code>, <code>"100%"</code>) or a number (treated as pixels). The default, <code>"250px"</code>, keeps the existing sizing (as wide as the label, between 160px and 250px); any other value sets an exact width. The width applies to the button on the page, not to the PNG produced by <code><a href="../reference/crukDownloadChartButton.html">crukDownloadChartButton()</a></code>.</p></li>
+<li><p><code><a href="../reference/crukDownloadButton.html">crukDownloadButton()</a></code> and <code><a href="../reference/crukDownloadChartButton.html">crukDownloadChartButton()</a></code> now accept <code>align = "center"</code> as well as <code>"left"</code> and <code>"right"</code>.</p></li>
+<li><p><code><a href="../reference/crukButton.html">crukButton()</a></code> gains an <code>align</code> argument (<code>"left"</code>, <code>"center"</code> or <code>"right"</code>). The default, <code>NULL</code>, adds no wrapper element, so existing buttons render as before.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="behaviour-changes-0-9-1">Behaviour changes<a class="anchor" aria-label="anchor" href="#behaviour-changes-0-9-1"></a></h3>
+<ul><li><p><code>crukButton(width = )</code> was previously passed through to <code><a href="https://rdrr.io/pkg/shiny/man/actionButton.html" class="external-link">shiny::actionButton()</a></code>. It is now handled by <code><a href="../reference/crukButton.html">crukButton()</a></code> itself, so values other than the default are no longer capped at 250px by the stylesheet.</p></li>
+<li><p>The error message for an invalid <code>align</code> in <code><a href="../reference/crukDownloadButton.html">crukDownloadButton()</a></code> and <code><a href="../reference/crukDownloadChartButton.html">crukDownloadChartButton()</a></code> is now “align must be right, left or center”.</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.0" id="shinycruk-090">shinyCRUK 0.9.0<a class="anchor" aria-label="anchor" href="#shinycruk-090"></a></h2>
 <div class="section level3">
