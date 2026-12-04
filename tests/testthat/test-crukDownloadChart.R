@@ -233,15 +233,15 @@ test_that("a user-supplied style is kept alongside the width override", {
   expect_match(html, "margin-top: 10px\\s*;\\s*width: 300px")
 })
 
-test_that("logo is opt-in and points at the stacked CRUK logo", {
+test_that("logo is on by default and can be turned off", {
   default <- as.character(crukDownloadChartButton("p"))
-  expect_false(grepl("data-logo", default, fixed = TRUE))
-
-  off <- as.character(crukDownloadChartButton("p", logo = FALSE))
-  expect_false(grepl("data-logo", off, fixed = TRUE))
+  expect_match(default, 'data-logo="shinyCRUK/images/cruk-logo.svg"', fixed = TRUE)
 
   on <- as.character(crukDownloadChartButton("p", logo = TRUE))
   expect_match(on, 'data-logo="shinyCRUK/images/cruk-logo.svg"', fixed = TRUE)
+
+  off <- as.character(crukDownloadChartButton("p", logo = FALSE))
+  expect_false(grepl("data-logo", off, fixed = TRUE))
 })
 
 test_that("the logo file the button points at ships with the package", {

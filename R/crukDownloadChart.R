@@ -43,7 +43,7 @@
 #'   button on the page, not of the downloaded PNG.
 #' @param scale Resolution multiplier for the PNG. `2` gives a sharper image.
 #' @param class Optional extra CSS classes for the button.
-#' @param logo `TRUE` or `FALSE` (default). If `TRUE`, the CRUK stacked logo
+#' @param logo `TRUE` (default) or `FALSE`. If `TRUE`, the CRUK stacked logo
 #'   (the same one used by [crukLogo()]) is added to the bottom right of the
 #'   downloaded PNG at a height of 40px. The logo is added to the image only: it
 #'   does not appear on the page or in the plotly chart.
@@ -85,7 +85,7 @@ crukDownloadChartButton <- function(plotId,
                                     width = "250px",
                                     scale = 2,
                                     class = NULL,
-                                    logo = FALSE,
+                                    logo = TRUE,
                                     ...) {
   is_string <- function(x) is.character(x) && length(x) == 1 && !is.na(x) && nzchar(x)
 
