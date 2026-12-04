@@ -34,8 +34,13 @@
 #' @param icon Optional Google Material Symbol shown after the label. One of
 #'   `"upload_file"`, `"download"` (default), `"check_circle"`, `"open_in_new"`,
 #'   `"content_copy"`, `"mail"` or `"share"`. Use `NULL` for no icon.
-#' @param align Horizontal alignment of the button within its container,
-#'   `"right"` (default) or `"left"`.
+#' @param align Horizontal alignment of the button within its container:
+#'   `"right"` (default), `"left"` or `"center"`.
+#' @param width Width of the button. A CSS length such as `"300px"` or
+#'   `"100%"`, or a number (treated as pixels). The default, `"250px"`, keeps
+#'   the standard CRUK button sizing (as wide as the label, between 160px and
+#'   250px). Any other value sets an exact width. This is the width of the
+#'   button on the page, not of the downloaded PNG.
 #' @param scale Resolution multiplier for the PNG. `2` gives a sharper image.
 #' @param class Optional extra CSS classes for the button.
 #' @param ... Further attributes passed to the button tag.
@@ -50,7 +55,13 @@
 #'   ui <- fluidPage(
 #'     h3(id = "cars_title", "Stopping distance by speed"),
 #'     plotly::plotlyOutput("cars"),
-#'     crukDownloadChartButton("cars", filename = "cars", headingId = "cars_title")
+#'     crukDownloadChartButton(
+#'       "cars",
+#'       filename = "cars",
+#'       headingId = "cars_title",
+#'       align = "center",
+#'       width = "300px"
+#'     )
 #'   )
 #'   server <- function(input, output, session) {
 #'     output$cars <- plotly::renderPlotly(plotly::plot_ly(cars, x = ~speed, y = ~dist))
@@ -67,6 +78,7 @@ crukDownloadChartButton <- function(plotId,
                                     type = "secondary",
                                     icon = "download",
                                     align = "right",
+                                    width = "250px",
                                     scale = 2,
                                     class = NULL,
                                     ...) {
@@ -106,12 +118,15 @@ crukDownloadChartButton <- function(plotId,
       call. = FALSE
     )
   }
-  if (!is_string(align) || !align %in% c("right", "left")) {
-    stop("align must be right or left", call. = FALSE)
+  if (!is_string(align) || !align %in% c("right", "left", "center")) {
+    stop("align must be right, left or center", call. = FALSE)
   }
   if (!is.numeric(scale) || length(scale) != 1 || is.na(scale) || scale <= 0) {
     stop("`scale` must be a single positive number.", call. = FALSE)
   }
+
+  # NULL when no override is needed (default width). Helper lives in buttons.R.
+  width_style <- cruk_button_width_style(width)
 
   # Dependencies. The CSS dependency deliberately has the same name and version
   # as the one in crukButton()/crukDownloadButton() so that htmltools only
@@ -170,12 +185,13 @@ crukDownloadChartButton <- function(plotId,
     ...
   )
 
-  # Alignment wrapper (same approach as crukDownloadButton())
-  align_items <- if (align == "right") "flex-end" else "flex-start"
-  wrapper <- htmltools::tags$div(
-    style = paste0("display: flex; flex-direction: column; align-items: ", align_items, ";"),
-    button
-  )
+  # Width override (only when the user asked for a non-default width)
+  if (!is.null(width_style)) {
+    button <- htmltools::tagAppendAttributes(button, style = width_style)
+  }
+
+  # Alignment wrapper (shared with crukDownloadButton() and crukButton())
+  wrapper <- cruk_align_wrapper(button, align)
 
   htmltools::tagList(
     googleSymbols,

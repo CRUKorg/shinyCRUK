@@ -423,8 +423,9 @@ cruk_button_width_style <- function(width) {
     return(NULL)
   }
 
+  # Leading semi-colon because of how tagAppendAttributes functions
   paste0(
-    "width: ", width, "; ",
+    "; width: ", width, "; ",
     "min-width: ", width, "; ",
     "max-width: ", width, ";"
   )

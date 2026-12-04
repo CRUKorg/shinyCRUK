@@ -63,10 +63,45 @@ test_that("type, icon, align and class arguments are applied", {
   expect_match(left, "align-items: flex-start", fixed = TRUE)
   right <- as.character(crukDownloadChartButton("p"))
   expect_match(right, "align-items: flex-end", fixed = TRUE)
+  center <- as.character(crukDownloadChartButton("p", align = "center"))
+  expect_match(center, "align-items: center", fixed = TRUE)
 
   extra <- as.character(crukDownloadChartButton("p", class = "my-extra"))
   expect_match(extra, "my-extra", fixed = TRUE)
   expect_match(extra, "cruk-download-chart", fixed = TRUE)
+})
+
+test_that("width is only overridden when it differs from the default", {
+  default <- as.character(crukDownloadChartButton("p"))
+  expect_false(grepl("max-width", default, fixed = TRUE))
+
+  explicit_default <- as.character(crukDownloadChartButton("p", width = "250px"))
+  expect_false(grepl("max-width", explicit_default, fixed = TRUE))
+
+  null_width <- as.character(crukDownloadChartButton("p", width = NULL))
+  expect_false(grepl("max-width", null_width, fixed = TRUE))
+})
+
+test_that("custom widths set width, min-width and max-width exactly", {
+  px <- as.character(crukDownloadChartButton("p", width = "400px"))
+  expect_match(px, "width: 400px", fixed = TRUE)
+  expect_match(px, "min-width: 400px", fixed = TRUE)
+  expect_match(px, "max-width: 400px", fixed = TRUE)
+
+  # bare numbers are treated as pixels
+  num <- as.character(crukDownloadChartButton("p", width = 400))
+  expect_match(num, "max-width: 400px", fixed = TRUE)
+
+  pct <- as.character(crukDownloadChartButton("p", width = "100%"))
+  expect_match(pct, "max-width: 100%", fixed = TRUE)
+})
+
+test_that("a user-supplied style is kept alongside the width override", {
+  html <- as.character(
+    crukDownloadChartButton("p", width = "300px", style = "margin-top: 10px")
+  )
+  # the user's declaration must be terminated before ours starts
+  expect_match(html, "margin-top: 10px\\s*;\\s*width: 300px")
 })
 
 test_that("CSS and JS dependencies are attached", {
@@ -88,6 +123,7 @@ test_that("invalid input errors", {
   expect_error(crukDownloadChartButton("p", text = ""), "label")
   expect_error(crukDownloadChartButton("p", type = "tertiary"), "primary or secondary")
   expect_error(crukDownloadChartButton("p", icon = "banana"), "Available icons")
-  expect_error(crukDownloadChartButton("p", align = "centre"), "right or left")
+  expect_error(crukDownloadChartButton("p", align = "middle"), "right, left or center")
+  expect_error(crukDownloadChartButton("p", width = "wide"))
   expect_error(crukDownloadChartButton("p", scale = 0), "scale")
 })

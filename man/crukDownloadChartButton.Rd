@@ -15,6 +15,7 @@ crukDownloadChartButton(
   type = "secondary",
   icon = "download",
   align = "right",
+  width = "250px",
   scale = 2,
   class = NULL,
   ...
@@ -49,8 +50,14 @@ time, like \code{headingId}. If both \code{subheading} and \code{subheadingId} a
 \code{"upload_file"}, \code{"download"} (default), \code{"check_circle"}, \code{"open_in_new"},
 \code{"content_copy"}, \code{"mail"} or \code{"share"}. Use \code{NULL} for no icon.}
 
-\item{align}{Horizontal alignment of the button within its container,
-\code{"right"} (default) or \code{"left"}.}
+\item{align}{Horizontal alignment of the button within its container:
+\code{"right"} (default), \code{"left"} or \code{"center"}.}
+
+\item{width}{Width of the button. A CSS length such as \code{"300px"} or
+\code{"100\%"}, or a number (treated as pixels). The default, \code{"250px"}, keeps
+the standard CRUK button sizing (as wide as the label, between 160px and
+250px). Any other value sets an exact width. This is the width of the
+button on the page, not of the downloaded PNG.}
 
 \item{scale}{Resolution multiplier for the PNG. \code{2} gives a sharper image.}
 
@@ -85,7 +92,13 @@ if (interactive() && requireNamespace("plotly", quietly = TRUE)) {
   ui <- fluidPage(
     h3(id = "cars_title", "Stopping distance by speed"),
     plotly::plotlyOutput("cars"),
-    crukDownloadChartButton("cars", filename = "cars", headingId = "cars_title")
+    crukDownloadChartButton(
+      "cars",
+      filename = "cars",
+      headingId = "cars_title",
+      align = "center",
+      width = "300px"
+    )
   )
   server <- function(input, output, session) {
     output$cars <- plotly::renderPlotly(plotly::plot_ly(cars, x = ~speed, y = ~dist))
