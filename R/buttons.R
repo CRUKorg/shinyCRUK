@@ -13,6 +13,16 @@
 #'   to display. Must be one of: \code{"upload_file"}, \code{"download"},
 #'   \code{"check_circle"}, \code{"open_in_new"}, \code{"content_copy"},
 #'   \code{"mail"}, or \code{"share"}. Default is \code{NULL} (no icon).
+#' @param align Optional character string. Horizontal alignment of the button
+#'   within its container: \code{"right"}, \code{"left"} or \code{"center"}.
+#'   The default, \code{NULL}, adds no wrapper element and leaves placement to
+#'   the surrounding layout.
+#' @param width Width of the button. A CSS length such as \code{"300px"} or
+#'   \code{"100\%"}, or a number (treated as pixels). The default,
+#'   \code{"250px"}, keeps the standard CRUK button sizing (as wide as the
+#'   label, between 160px and 250px). Any other value sets an exact width.
+#'   Note that this argument is handled by \code{crukButton()} itself and is
+#'   not passed on to \code{shiny::actionButton()}.
 #' @param ... Additional arguments passed to \code{shiny::actionButton()}.
 #'
 #' @return A Shiny action button tag with CRUK branding and attached CSS/icon
@@ -26,7 +36,8 @@
 #'
 #'   ui <- fluidPage(
 #'     crukButton("btn1", "Primary Button", type = "primary"),
-#'     crukButton("btn2", "Share", icon = "share")
+#'     crukButton("btn2", "Share", icon = "share"),
+#'     crukButton("btn3", "Wide, centred", width = "400px", align = "center")
 #'   )
 #'
 #'   server <- function(input, output, session) {
@@ -37,7 +48,13 @@
 #'
 #'   shinyApp(ui, server)
 #' }
-crukButton <- function(inputId, text, type = "primary", icon = NULL, ...) {
+crukButton <- function(inputId,
+                       text,
+                       type = "primary",
+                       icon = NULL,
+                       align = NULL,
+                       width = "250px",
+                       ...) {
   # Validation checks
   if (!type %in% c("primary", "secondary")) {
     stop("type must be primary or secondary")
@@ -50,6 +67,12 @@ crukButton <- function(inputId, text, type = "primary", icon = NULL, ...) {
   if (text == "") {
     stop("You need to give your button a label via the text argument!")
   }
+  if (!is.null(align) && !align %in% c("right", "left", "center")) {
+    stop("align must be NULL, right, left or center")
+  }
+
+  # NULL when no override is needed (default width)
+  width_style <- cruk_button_width_style(width)
 
   # Dependencies
   css <- htmltools::htmlDependency(
@@ -82,6 +105,16 @@ crukButton <- function(inputId, text, type = "primary", icon = NULL, ...) {
     button$children[[2]] <- htmltools::tagList(text, " ", icon_html)
   } else {
     button$children[[2]] <- text
+  }
+
+  # Width override (only when the user asked for a non-default width)
+  if (!is.null(width_style)) {
+    button <- htmltools::tagAppendAttributes(button, style = width_style)
+  }
+
+  # Optional alignment wrapper. With align = NULL the output is unchanged.
+  if (!is.null(align)) {
+    button <- cruk_align_wrapper(button, align)
   }
 
   # Attach the Google Symbols dependency and return
@@ -221,7 +254,12 @@ crukRadioButton <- function(inputId, label, choices, width = NULL, class = "", .
 #'   \code{"check_circle"}, \code{"open_in_new"}, \code{"content_copy"},
 #'   \code{"mail"}, or \code{"share"}. Default is \code{"download"}.
 #' @param align Character string. Horizontal alignment of the button within its
-#'   container. Either \code{"right"} (default) or \code{"left"}.
+#'   container. One of \code{"right"} (default), \code{"left"} or
+#'   \code{"center"}.
+#' @param width Width of the button. A CSS length such as \code{"300px"} or
+#'   \code{"100\%"}, or a number (treated as pixels). The default,
+#'   \code{"250px"}, keeps the standard CRUK button sizing (as wide as the
+#'   label, between 160px and 250px). Any other value sets an exact width.
 #' @param ... Additional arguments passed to \code{shiny::downloadButton()}.
 #'
 #' @return A Shiny download button tag with CRUK branding and attached CSS/icon
@@ -238,7 +276,9 @@ crukRadioButton <- function(inputId, label, choices, width = NULL, class = "", .
 #'       "downloadDemoData",
 #'       "Download data",
 #'       type = "secondary",
-#'       icon = "download"
+#'       icon = "download",
+#'       width = "400px",
+#'       align = "center"
 #'     )
 #'   )
 #'
@@ -260,6 +300,7 @@ crukDownloadButton <- function(outputId,
                                type = "secondary",
                                icon = "download",
                                align = "right",
+                               width = "250px",
                                ...) {
 
   # Validation checks
@@ -286,9 +327,12 @@ crukDownloadButton <- function(outputId,
     stop("You need to give your button a label via the text argument! How about 'Download data'?")
   }
 
-  if (!align %in% c("right", "left")) {
-    stop("align must be right or left")
+  if (!align %in% c("right", "left", "center")) {
+    stop("align must be right, left or center")
   }
+
+  # NULL when no override is needed (default width)
+  width_style <- cruk_button_width_style(width)
 
   # Dependencies
   css <- htmltools::htmlDependency(
@@ -340,19 +384,72 @@ crukDownloadButton <- function(outputId,
 
   }
 
-  # Alignment wrapper
-  align_items <- if (align == "right") "flex-end" else "flex-start"
+  # Width override (only when the user asked for a non-default width)
+  if (!is.null(width_style)) {
+    button <- htmltools::tagAppendAttributes(button, style = width_style)
+  }
 
-  wrapper <- htmltools::tags$div(
-    style = paste0(
-      "display: flex; flex-direction: column; align-items: ", align_items, ";"
-    ),
-    button
-  )
+  # Alignment wrapper
+  wrapper <- cruk_align_wrapper(button, align)
 
   # Attach dependencies
   htmltools::tagList(
     googleSymbols,
     htmltools::attachDependencies(wrapper, css)
+  )
+}
+
+
+#' Inline width style for CRUK buttons
+#'
+#' Returns `NULL` when no override is needed (`width` is `NULL` or the default
+#' `"250px"`, in which case the sizing in `buttons.css` applies). Otherwise
+#' returns a style string that fixes the width exactly. `min-width` and
+#' `max-width` are set too, because `.cruk-btn` sets `min-width: 160px` and
+#' `max-width: 250px`, which would otherwise stop other widths taking effect.
+#'
+#' @param width A CSS length, a number (pixels), or `NULL`.
+#' @return A string, or `NULL`.
+#' @noRd
+cruk_button_width_style <- function(width) {
+  if (is.null(width)) {
+    return(NULL)
+  }
+
+  # Numbers become "<n>px"; invalid CSS units raise an error
+  width <- shiny::validateCssUnit(width)
+
+  if (identical(width, "250px")) {
+    return(NULL)
+  }
+
+  # Leading semi-colon because of how tagAppendAttributes functions
+  paste0(
+    "; width: ", width, "; ",
+    "min-width: ", width, "; ",
+    "max-width: ", width, ";"
+  )
+}
+
+
+#' Wrap a CRUK button in a flex container that aligns it horizontally
+#'
+#' @param button A shiny tag.
+#' @param align One of `"right"`, `"left"` or `"center"` (already validated).
+#' @return A `div` tag containing `button`.
+#' @noRd
+cruk_align_wrapper <- function(button, align) {
+  align_items <- switch(
+    align,
+    right  = "flex-end",
+    left   = "flex-start",
+    center = "center"
+  )
+
+  htmltools::tags$div(
+    style = paste0(
+      "display: flex; flex-direction: column; align-items: ", align_items, ";"
+    ),
+    button
   )
 }
