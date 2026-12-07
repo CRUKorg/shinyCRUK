@@ -1,5 +1,12 @@
 # Changelog
 
+## shinyCRUK 0.9.2
+
+### Minor tweaks
+
+- [`crukDownloadChartButton()`](https://crukorg.github.io/shinyCRUK/reference/crukDownloadChartButton.md)
+  now adds the CRUK stacked logo by default.
+
 ## shinyCRUK 0.9.1
 
 ### Minor tweaks

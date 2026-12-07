@@ -17,7 +17,7 @@ on shinyapps.io / Posit Connect."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">shinyCRUK</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,6 +68,7 @@ on shinyapps.io / Posit Connect.</p>
 <span>  width <span class="op">=</span> <span class="st">"250px"</span>,</span>
 <span>  scale <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  class <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  logo <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -141,6 +142,13 @@ button on the page, not of the downloaded PNG.</p></dd>
 
 <dt id="arg-class">class<a class="anchor" aria-label="anchor" href="#arg-class"></a></dt>
 <dd><p>Optional extra CSS classes for the button.</p></dd>
+
+
+<dt id="arg-logo">logo<a class="anchor" aria-label="anchor" href="#arg-logo"></a></dt>
+<dd><p><code>TRUE</code> (default) or <code>FALSE</code>. If <code>TRUE</code>, the CRUK stacked logo
+(the same one used by <code><a href="crukLogo.html">crukLogo()</a></code>) is added to the bottom right of the
+downloaded PNG at a height of 40px. The logo is added to the image only: it
+does not appear on the page or in the plotly chart.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

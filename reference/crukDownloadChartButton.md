@@ -24,6 +24,7 @@ crukDownloadChartButton(
   width = "250px",
   scale = 2,
   class = NULL,
+  logo = TRUE,
   ...
 )
 ```
@@ -99,6 +100,15 @@ crukDownloadChartButton(
 - class:
 
   Optional extra CSS classes for the button.
+
+- logo:
+
+  `TRUE` (default) or `FALSE`. If `TRUE`, the CRUK stacked logo (the
+  same one used by
+  [`crukLogo()`](https://crukorg.github.io/shinyCRUK/reference/crukLogo.md))
+  is added to the bottom right of the downloaded PNG at a height of
+  40px. The logo is added to the image only: it does not appear on the
+  page or in the plotly chart.
 
 - ...:
 
