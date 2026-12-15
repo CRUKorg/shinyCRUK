@@ -1,3 +1,9 @@
+# shinyCRUK 0.9.3
+
+## Bug fix
+* `crukRoundingPercentage()` now correctly includes a percentage in brackets when 
+  the number rounds to 1% or 2%.
+
 # shinyCRUK 0.9.2
 
 ## Minor tweaks

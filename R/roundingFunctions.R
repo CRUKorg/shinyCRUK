@@ -227,8 +227,8 @@ crukRoundingPercentage <- function(number, case = "lower", digits = 3) {
   # Generate descriptive text
   Text <- dplyr::case_when(
     number <= 0.008 ~ "Less than 1%",
-    rounded_2 < 0.02 ~ "Only 1 in 100",
-    rounded_2 < 0.03 ~ "Only 2 in 100",
+    rounded_2 < 0.02 ~ paste0("Only 1 in 100 (", percentage_text, "%)"),
+    rounded_2 < 0.03 ~ paste0("Only 2 in 100 (", percentage_text, "%)"),
     rounded_2 < 0.04 ~ paste0("Almost 5 in 100 (", percentage_text, "%)"),
     rounded_2 < 0.05 ~ paste0("Around 5 in 100 (", percentage_text, "%)"),
     rounded_2 == 0.05 ~ paste0("5 in 100 (", percentage_text, "%)"),
